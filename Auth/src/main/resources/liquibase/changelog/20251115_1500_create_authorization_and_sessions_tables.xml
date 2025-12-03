@@ -1,0 +1,88 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.5.xsd">
+
+    <changeSet id="20251115_1500_1_create_authorization_table" author="Alina Petukhova">
+        <createTable tableName="oauth_authorization">
+            <column name="id" type="VARCHAR(255)">
+                <constraints nullable="false"
+                             primaryKey="true"/>
+            </column>
+            <column name="registered_client_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="principal_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="authorization_grant_type" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="authorized_scopes" type="VARCHAR(1000)"/>
+            <column name="attributes" type="VARCHAR(4000)"/>
+            <column name="state" type="VARCHAR(500)"/>
+            <column name="authorization_code_value" type="VARCHAR(4000)"/>
+            <column name="authorization_code_issued_at" type="TIMESTAMP"/>
+            <column name="authorization_code_expires_at" type="TIMESTAMP"/>
+            <column name="authorization_code_metadata" type="VARCHAR(2000)"/>
+            <column name="access_token_value" type="VARCHAR(4000)"/>
+            <column name="access_token_issued_at" type="TIMESTAMP"/>
+            <column name="access_token_expires_at" type="TIMESTAMP"/>
+            <column name="access_token_metadata" type="VARCHAR(2000)"/>
+            <column name="access_token_type" type="VARCHAR(255)"/>
+            <column name="access_token_scopes" type="VARCHAR(1000)"/>
+            <column name="access_token_invalidated" type="BOOLEAN" defaultValue="false"/>
+            <column name="refresh_token_value" type="VARCHAR(4000)"/>
+            <column name="refresh_token_issued_at" type="TIMESTAMP"/>
+            <column name="refresh_token_expires_at" type="TIMESTAMP"/>
+            <column name="refresh_token_metadata" type="VARCHAR(2000)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="20251115_1500_2_create_spring_session_table" author="Alina Petukhova">
+        <createTable tableName="spring_session">
+            <column name="primary_id" type="VARCHAR(36)">
+                <constraints nullable="false" primaryKey="true"
+                             primaryKeyName="spring_session_pk"/>
+            </column>
+            <column name="session_id" type="VARCHAR(36)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="creation_time" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_access_time" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="max_inactive_interval" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="expiry_time" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="principal_name" type="VARCHAR(100)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="20251115_1500_3_create_spring_session_attributes_table" author="Alina Petukhova">
+        <createTable tableName="spring_session_attributes">
+            <column name="session_primary_id" type="VARCHAR(36)">
+                <constraints nullable="false"
+                             foreignKeyName="spring_session_attributes_fk"
+                             references="spring_session(primary_id)"
+                             deleteCascade="true"/>
+            </column>
+            <column name="attribute_name" type="VARCHAR(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="attribute_bytes" type="BYTEA">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addPrimaryKey tableName="spring_session_attributes"
+                       columnNames="session_primary_id, attribute_name"
+                       constraintName="spring_session_attributes_pk"/>
+    </changeSet>
+
+</databaseChangeLog>

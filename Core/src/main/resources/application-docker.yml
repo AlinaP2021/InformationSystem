@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/test_base
+    username: postgres
+    password: postgres
+  security:
+    oauth2:
+      resource-server:
+        opaque-token:
+          introspection-uri: http://auth:8081/oauth2/introspect
+          client-id: client
+          client-secret: secret
+  liquibase:
+    change-log: classpath:/liquibase/db.changelog-master.xml
+
+springdoc:
+  swagger-ui:
+    oauth:
+      client-id: client
+      client-secret: secret
+      use-basic-authentication-with-access-code-grant: true
+      issuer-uri: http://localhost:8081
+
+server:
+  port: 8080

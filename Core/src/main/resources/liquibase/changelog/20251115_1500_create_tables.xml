@@ -1,0 +1,173 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.5.xsd">
+
+    <changeSet id="20251115_1500_1_create_organization_table" author="Alina Petukhova">
+        <createTable tableName="organization">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false"
+                             primaryKey="true"
+                             primaryKeyName="organization_pk"/>
+            </column>
+            <column name="parent_id" type="BIGINT">
+                <constraints foreignKeyName="organization_on_parent_fk"
+                             references="organization(id)"/>
+            </column>
+            <column name="full_name" type="VARCHAR(255)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+            <column name="short_name" type="VARCHAR(50)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+            <column name="phone" type="VARCHAR(20)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email" type="VARCHAR(100)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+            <column name="inn" type="VARCHAR(20)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+            <column name="kpp" type="VARCHAR(20)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ogrn" type="VARCHAR(20)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="20251115_1500_1_create_department_table" author="Alina Petukhova">
+        <createTable tableName="department">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false"
+                             primaryKey="true"
+                             primaryKeyName="department_pk"/>
+            </column>
+            <column name="name" type="VARCHAR(255)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+            <column name="organization_id" type="BIGINT">
+                <constraints nullable="false"
+                             foreignKeyName="department_on_organization_fk"
+                             references="organization(id)"/>
+            </column>
+            <column name="parent_id" type="BIGINT">
+                <constraints foreignKeyName="department_on_parent_fk"
+                             references="department(id)"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="20251115_1500_3_create_user_table" author="Alina Petukhova">
+        <createTable tableName="user">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false"
+                             primaryKey="true"
+                             primaryKeyName="user_pk"/>
+            </column>
+            <column name="organization_id" type="BIGINT">
+                <constraints foreignKeyName="user_on_organization_fk"
+                             references="organization(id)"/>
+            </column>
+            <column name="department_id" type="BIGINT">
+                <constraints foreignKeyName="user_on_department_fk"
+                             references="department(id)"/>
+            </column>
+            <column name="position" type="VARCHAR(255)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+            <column name="login" type="VARCHAR(255)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+            <column name="password" type="VARCHAR(255)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+            <column name="lastname" type="VARCHAR(50)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+            <column name="firstname" type="VARCHAR(50)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+            <column name="middlename" type="VARCHAR(50)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+            <column name="phone_internal" type="VARCHAR(10)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+            <column name="phone_mobile" type="VARCHAR(20)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email" type="VARCHAR(100)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+            <column name="active" type="BOOLEAN" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+            <column name="photo" type="BYTEA"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="20251115_1500_4_create_role_table" author="Alina Petukhova">
+        <createTable tableName="role">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false"
+                             primaryKey="true"
+                             primaryKeyName="role_pk"/>
+            </column>
+            <column name="type" type="VARCHAR(20)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="VARCHAR(255)" defaultValue="">
+                <constraints nullable="false"/>
+            </column>
+            <column name="enabled" type="BOOLEAN" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="20251115_1500_5_create_role_user_map_table" author="Alina Petukhova">
+        <createTable tableName="role_user_map">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false"
+                             primaryKey="true"
+                             primaryKeyName="role_user_map_pk"/>
+            </column>
+            <column name="role_id" type="BIGINT">
+                <constraints nullable="false"
+                             foreignKeyName="role_user_map_on_role_fk"
+                             references="role(id)"/>
+            </column>
+            <column name="user_id" type="BIGINT">
+                <constraints nullable="false"
+                             foreignKeyName="role_user_map_on_user_fk"
+                             references="user(id)"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="20251115_1500_6_insert_initial_role_and_user" author="Alina Petukhova">
+        <loadData file="liquibase/data/initial_role.csv" separator=";" tableName="role"/>
+        <loadData file="liquibase/data/initial_user.csv" separator=";" tableName="user"/>
+        <loadData file="liquibase/data/initial_role_user_map.csv" separator=";" tableName="role_user_map"/>
+    </changeSet>
+
+    <changeSet id="20251115_1500_7_add_indexes" author="Alina Petukhova">
+        <sql>
+            CREATE INDEX IF NOT EXISTS idx_organization_parent_id ON organization (parent_id);
+            CREATE INDEX IF NOT EXISTS idx_department_parent_id ON department (parent_id);
+            CREATE INDEX IF NOT EXISTS idx_department_organization_id ON department (organization_id);
+            CREATE INDEX IF NOT EXISTS idx_user_organization_id ON "user" (organization_id);
+            CREATE INDEX IF NOT EXISTS idx_user_department_id ON "user" (department_id);
+            CREATE INDEX IF NOT EXISTS idx_role_user_map_user_id ON role_user_map (user_id);
+            CREATE INDEX IF NOT EXISTS idx_role_user_map_role_id ON role_user_map (role_id);
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,38 @@
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/test_base
+    username: postgres
+    password: postgres
+  security:
+    oauth2:
+      authorization-server:
+        client:
+          client:
+            registration:
+              client-id: client
+              client-secret: $2a$10$4meBBbwuiYv4z2UKlAPV3.WcOP2Tp7FKi9BQ0tIsgJQg5s1mRdtn6
+              client-authentication-methods:
+                - client_secret_basic
+              authorization-grant-types:
+                - authorization_code
+                - refresh_token
+              redirect-uris:
+                - http://localhost:8080/swagger-ui/oauth2-redirect.html
+                - http://localhost:8080/login/code
+            token:
+              authorization-code-time-to-live: PT30S
+              access-token-time-to-live: PT30M
+              access-token-format: reference
+              refresh-token-time-to-live: PT120M
+              reuse-refresh-tokens: false
+  liquibase:
+    change-log: classpath:/liquibase/db.changelog-master.xml
+
+server:
+  port: 8081
+
+logging:
+  level:
+    root: DEBUG

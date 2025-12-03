@@ -1,0 +1,31 @@
+name: 'InformationSystem'
+services:
+  postgres:
+    image: postgres
+    environment:
+      POSTGRES_DB: "test_base"
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "postgres"
+    ports:
+      - "5432:5432"
+  core:
+    depends_on:
+      - postgres
+    build:
+      context: ./Core
+    restart: on-failure
+    environment:
+      - "SPRING_PROFILES_ACTIVE=docker"
+    ports:
+      - "8080:8080"
+  auth:
+    depends_on:
+      - postgres
+      - core
+    build:
+      context: ./Auth
+    restart: on-failure
+    environment:
+      - "SPRING_PROFILES_ACTIVE=docker"
+    ports:
+      - "8081:8081"
