@@ -1,0 +1,21 @@
+spring:
+  mail:
+    host: localhost
+    port: 587
+    username: hello@example.org
+    password: password
+    properties:
+      mail:
+        smtp:
+          auth: true
+          timeout: 1000
+  rabbitmq:
+    addresses: localhost
+    port: 5672
+    username: user
+    password: password
+    listener:
+      auto-startup: true
+
+server:
+  port: 8082

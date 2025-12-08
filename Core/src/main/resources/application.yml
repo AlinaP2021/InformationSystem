@@ -10,6 +10,11 @@ spring:
           introspection-uri: http://localhost:8081/oauth2/introspect
           client-id: client
           client-secret: secret
+  rabbitmq:
+    addresses: localhost
+    port: 5672
+    username: user
+    password: password
   liquibase:
     change-log: classpath:/liquibase/db.changelog-master.xml
 

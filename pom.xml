@@ -12,6 +12,7 @@
     <modules>
         <module>Auth</module>
         <module>Core</module>
+        <module>Notification</module>
     </modules>
 
 </project>

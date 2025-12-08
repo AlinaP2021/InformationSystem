@@ -1,13 +1,13 @@
-name: 'InformationSystem'
+name: InformationSystem
 services:
   postgres:
     image: postgres
     environment:
-      POSTGRES_DB: "test_base"
-      POSTGRES_USER: "postgres"
-      POSTGRES_PASSWORD: "postgres"
+      POSTGRES_DB: test_base
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
     ports:
-      - "5432:5432"
+      - 5432:5432
   core:
     depends_on:
       - postgres
@@ -15,9 +15,9 @@ services:
       context: ./Core
     restart: on-failure
     environment:
-      - "SPRING_PROFILES_ACTIVE=docker"
+      - SPRING_PROFILES_ACTIVE=docker
     ports:
-      - "8080:8080"
+      - 8080:8080
   auth:
     depends_on:
       - postgres
@@ -26,6 +26,43 @@ services:
       context: ./Auth
     restart: on-failure
     environment:
-      - "SPRING_PROFILES_ACTIVE=docker"
+      - SPRING_PROFILES_ACTIVE=docker
     ports:
-      - "8081:8081"
+      - 8081:8081
+  mail:
+    image: mailserver/docker-mailserver
+    hostname: mail.example.org
+    environment:
+      - PERMIT_DOCKER=connected-networks
+      #настройки gmail как ретрансляционного хоста для локальной разработки
+      - RELAY_HOST=smtp.gmail.com
+      - RELAY_PORT=587
+    ports:
+      - 587:587
+    #в контейнере выполнить для создания аккаунта:
+    #docker exec -it <CONTAINER NAME> bash
+    #setup email add hello@example.org password
+    #setup relay add-auth example.org your-relay-account@gmail.com
+    #password: your app password
+  notification:
+    depends_on:
+      - mail
+    build:
+      context: ./Notification
+    restart: on-failure
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    ports:
+      - 8082:8082
+  rabbitmq:
+    image: rabbitmq:4.2.1-management
+    hostname: rabbitmq
+    environment:
+      - RABBITMQ_DEFAULT_USER=user
+      - RABBITMQ_DEFAULT_PASS=password
+    ports:
+      - 5672:5672
+      - 15672:15672
+    #создать очередь notification_queue
+    #создать обменник notification_exchange
+    #добавить привязку обменника и очереди с ключом notification_key

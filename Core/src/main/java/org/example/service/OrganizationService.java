@@ -15,6 +15,7 @@ public class OrganizationService {
 
     private final OrganizationRepository organizationRepository;
     private final ConversionService conversionService;
+    private final NotificationService notificationService;
 
     /**
      * Получение DTO организации
@@ -58,6 +59,9 @@ public class OrganizationService {
         organization.setKpp(organizationDTO.getKpp());
         organization.setOgrn(organizationDTO.getOgrn());
         organizationRepository.save(organization);
+        if (organizationDTO.getId() == null) {
+            notificationService.createAndSendNotification(NotificationService.NotificationType.NEW_ORGANIZATION);
+        }
         return conversionService.convert(organization, OrganizationDTO.class);
     }
 }
