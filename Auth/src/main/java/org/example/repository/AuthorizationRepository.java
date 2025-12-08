@@ -8,7 +8,6 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.time.Instant;
-import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -27,11 +26,6 @@ public interface AuthorizationRepository extends JpaRepository<Authorization, St
             + " or a.accessTokenValue = :token"
             + " or a.refreshTokenValue = :token")
     Optional<Authorization> findByStateOrAuthorizationCodeValueOrAccessTokenValueOrRefreshTokenValue(@Param("token") String token);
-
-    List<Authorization> findAllByPrincipalName(String principal);
-
-    @Query("select distinct auth.principalName from Authorization auth")
-    List<String> findAllDistinctPrincipals();
 
     void deleteAllByAccessTokenInvalidatedIsTrue();
 

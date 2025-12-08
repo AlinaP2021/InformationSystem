@@ -27,7 +27,7 @@ public class SecurityConfiguration {
 
     private final String[] anonymousList = new String[]{
             "/swagger-ui/**",
-            "/v3/api-docs/**"
+            "/v3/api-docs/**",
     };
 
     @Bean

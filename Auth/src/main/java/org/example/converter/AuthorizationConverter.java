@@ -151,7 +151,8 @@ public class AuthorizationConverter {
 
     private Map<String, Object> parseMap(String data) {
         try {
-            return data != null ? objectMapper.readValue(data, new TypeReference<>() {}) : Map.of();
+            return data != null ? objectMapper.readValue(data, new TypeReference<>() {
+            }) : Map.of();
         } catch (final Exception ex) {
             throw new IllegalArgumentException(ex.getMessage(), ex);
         }
