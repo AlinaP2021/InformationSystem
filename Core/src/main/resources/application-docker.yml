@@ -28,3 +28,9 @@ springdoc:
 
 server:
   port: 8080
+
+grpc:
+  client:
+    nsi:
+      address: nsi:8084
+      negotiation-type: plaintext

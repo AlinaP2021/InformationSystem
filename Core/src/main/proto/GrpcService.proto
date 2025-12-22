@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_generic_services = true;
+option java_package = "org.example.service";
+
+package org.example.service;
+
+// Запрос страницы со списком стран
+message CountriesRequest {
+  // Номер страницы
+  int32 pageNumber = 1;
+  // Размер страницы
+  int32 pageSize = 2;
+}
+
+// Ответ на запрос страницы со списком стран
+message CountriesResponse {
+
+  // Страна
+  message Country {
+    // Код
+    string code = 1;
+    // Сокращенное наименование
+    string shortName = 2;
+    // Полное наименование
+    string fullName = 3;
+  }
+
+  // Список стран
+  repeated Country content = 1;
+  // Всего страниц
+  int32 totalPages = 2;
+  // Всего записей
+  int64 totalElements = 3;
+  // Номер страницы
+  int32 number = 4;
+  // Размер страницы
+  int32 size = 5;
+  // Записей на странице
+  int32 numberOfElements = 6;
+  // Первая страница
+  bool first = 7;
+  // Последняя страница
+  bool last = 8;
+  // Пустая страница
+  bool empty = 9;
+}
+
+// Сервис справочника стран
+service CountryService {
+  rpc getCountries(CountriesRequest) returns (CountriesResponse);
+}
+

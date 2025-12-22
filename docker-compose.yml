@@ -66,3 +66,12 @@ services:
     #создать очередь notification_queue
     #создать обменник notification_exchange
     #добавить привязку обменника и очереди с ключом notification_key
+  nsi:
+    build:
+      context: ./Nsi
+    restart: on-failure
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+    ports:
+      - 8083:8083
+      - 8084:8084
