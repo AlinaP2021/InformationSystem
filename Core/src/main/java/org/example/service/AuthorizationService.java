@@ -1,8 +1,8 @@
 package org.example.service;
 
 import lombok.RequiredArgsConstructor;
-import org.example.entity.RoleType;
-import org.example.entity.User;
+import org.example.domain.RoleType;
+import org.example.domain.User;
 import org.example.repository.UserRepository;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;

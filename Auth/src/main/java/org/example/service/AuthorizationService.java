@@ -2,7 +2,7 @@ package org.example.service;
 
 import lombok.RequiredArgsConstructor;
 import org.example.converter.AuthorizationConverter;
-import org.example.entity.Authorization;
+import org.example.domain.Authorization;
 import org.example.repository.AuthorizationRepository;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.security.oauth2.core.endpoint.OAuth2ParameterNames;

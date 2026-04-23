@@ -2,8 +2,8 @@ package org.example.service;
 
 import org.example.converter.DepartmentConverter;
 import org.example.dto.DepartmentDTO;
-import org.example.entity.Department;
-import org.example.entity.Organization;
+import org.example.domain.Department;
+import org.example.domain.Organization;
 import org.example.repository.DepartmentRepository;
 import org.example.repository.OrganizationRepository;
 import org.junit.jupiter.api.BeforeEach;

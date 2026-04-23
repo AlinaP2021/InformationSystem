@@ -1,6 +1,6 @@
 package org.example.repository;
 
-import org.example.entity.Authorization;
+import org.example.domain.Authorization;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;

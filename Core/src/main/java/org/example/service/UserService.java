@@ -3,7 +3,7 @@ package org.example.service;
 import lombok.RequiredArgsConstructor;
 import org.example.dto.RoleDTO;
 import org.example.dto.UserDTO;
-import org.example.entity.User;
+import org.example.domain.User;
 import org.example.repository.DepartmentRepository;
 import org.example.repository.OrganizationRepository;
 import org.example.repository.RoleRepository;

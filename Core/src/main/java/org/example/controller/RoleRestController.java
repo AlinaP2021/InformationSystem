@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(value = "/role")
-@PreAuthorize("@authorizationService.checkAccess(T(org.example.entity.RoleType).ADMIN)")
+@PreAuthorize("@authorizationService.checkAccess(T(org.example.domain.RoleType).ADMIN)")
 public class RoleRestController {
 
     private final RoleService roleService;

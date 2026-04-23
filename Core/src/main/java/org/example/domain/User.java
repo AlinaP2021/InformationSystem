@@ -1,4 +1,4 @@
-package org.example.entity;
+package org.example.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;

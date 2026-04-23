@@ -1,6 +1,6 @@
 package org.example.service;
 
-import org.example.entity.RoleType;
+import org.example.domain.RoleType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

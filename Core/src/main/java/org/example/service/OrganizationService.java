@@ -2,7 +2,7 @@ package org.example.service;
 
 import lombok.RequiredArgsConstructor;
 import org.example.dto.OrganizationDTO;
-import org.example.entity.Organization;
+import org.example.domain.Organization;
 import org.example.repository.OrganizationRepository;
 import org.springframework.core.convert.ConversionService;
 import org.springframework.data.domain.Page;

@@ -12,8 +12,8 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(value = "/user")
-@PreAuthorize("@authorizationService.checkAccess(T(org.example.entity.RoleType).ADMIN) "
-        + "|| @authorizationService.checkAccess(T(org.example.entity.RoleType).USER_EDITOR)")
+@PreAuthorize("@authorizationService.checkAccess(T(org.example.domain.RoleType).ADMIN) "
+        + "|| @authorizationService.checkAccess(T(org.example.domain.RoleType).USER_EDITOR)")
 public class UserRestController {
 
     private final UserService userService;

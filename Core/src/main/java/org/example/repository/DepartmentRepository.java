@@ -1,6 +1,6 @@
 package org.example.repository;
 
-import org.example.entity.Department;
+import org.example.domain.Department;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

@@ -1,4 +1,4 @@
-package org.example.entity;
+package org.example.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

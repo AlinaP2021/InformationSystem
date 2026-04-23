@@ -2,7 +2,7 @@ package org.example.service;
 
 import lombok.RequiredArgsConstructor;
 import org.example.dto.RoleDTO;
-import org.example.entity.Role;
+import org.example.domain.Role;
 import org.example.repository.RoleRepository;
 import org.springframework.core.convert.ConversionService;
 import org.springframework.data.domain.Page;

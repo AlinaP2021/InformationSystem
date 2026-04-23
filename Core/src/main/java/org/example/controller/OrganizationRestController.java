@@ -12,8 +12,8 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(value = "/organization")
-@PreAuthorize("@authorizationService.checkAccess(T(org.example.entity.RoleType).ADMIN) "
-        + "|| @authorizationService.checkAccess(T(org.example.entity.RoleType).ORG_EDITOR)")
+@PreAuthorize("@authorizationService.checkAccess(T(org.example.domain.RoleType).ADMIN) "
+        + "|| @authorizationService.checkAccess(T(org.example.domain.RoleType).ORG_EDITOR)")
 public class OrganizationRestController {
 
     private final OrganizationService organizationService;

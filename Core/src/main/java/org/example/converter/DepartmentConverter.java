@@ -1,7 +1,7 @@
 package org.example.converter;
 
 import org.example.dto.DepartmentDTO;
-import org.example.entity.Department;
+import org.example.domain.Department;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.stereotype.Component;
 

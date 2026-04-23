@@ -2,7 +2,7 @@ package org.example.converter;
 
 import lombok.RequiredArgsConstructor;
 import org.example.dto.UserDTO;
-import org.example.entity.User;
+import org.example.domain.User;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.stereotype.Component;
 

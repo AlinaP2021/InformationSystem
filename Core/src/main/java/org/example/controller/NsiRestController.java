@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(value = "/nsi")
-@PreAuthorize("@authorizationService.checkAccess(T(org.example.entity.RoleType).ADMIN)")
+@PreAuthorize("@authorizationService.checkAccess(T(org.example.domain.RoleType).ADMIN)")
 public class NsiRestController {
 
     private final NsiService nsiService;

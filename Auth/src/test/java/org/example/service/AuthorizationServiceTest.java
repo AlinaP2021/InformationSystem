@@ -1,7 +1,7 @@
 package org.example.service;
 
 import org.example.converter.AuthorizationConverter;
-import org.example.entity.Authorization;
+import org.example.domain.Authorization;
 import org.example.repository.AuthorizationRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

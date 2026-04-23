@@ -1,7 +1,7 @@
 package org.example.converter;
 
 import org.example.dto.RoleDTO;
-import org.example.entity.Role;
+import org.example.domain.Role;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.stereotype.Component;
 

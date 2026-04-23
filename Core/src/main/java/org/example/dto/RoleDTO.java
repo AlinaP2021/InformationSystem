@@ -2,7 +2,7 @@ package org.example.dto;
 
 import lombok.Builder;
 import lombok.Getter;
-import org.example.entity.RoleType;
+import org.example.domain.RoleType;
 
 @Getter
 @Builder
