@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://example.org/"
+           targetNamespace="http://example.org/"
+           elementFormDefault="qualified">
+
+    <xs:element name="CreateOrganizationRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="parent" type="xs:long"/>
+                <xs:element name="fullName" type="xs:string"/>
+                <xs:element name="shortName" type="xs:string"/>
+                <xs:element name="phone" type="xs:string"/>
+                <xs:element name="email" type="xs:string"/>
+                <xs:element name="inn" type="xs:string"/>
+                <xs:element name="kpp" type="xs:string"/>
+                <xs:element name="ogrn" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="UpdateOrganizationRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:long"/>
+                <xs:element name="parent" type="xs:long"/>
+                <xs:element name="fullName" type="xs:string"/>
+                <xs:element name="shortName" type="xs:string"/>
+                <xs:element name="phone" type="xs:string"/>
+                <xs:element name="email" type="xs:string"/>
+                <xs:element name="inn" type="xs:string"/>
+                <xs:element name="kpp" type="xs:string"/>
+                <xs:element name="ogrn" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetOrganizationRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetOrganizationsRequest" type="xs:anyType"/>
+
+    <xs:element name="OrganizationResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:long"/>
+                <xs:element name="parent" type="xs:long"/>
+                <xs:element name="fullName" type="xs:string"/>
+                <xs:element name="shortName" type="xs:string"/>
+                <xs:element name="phone" type="xs:string"/>
+                <xs:element name="email" type="xs:string"/>
+                <xs:element name="inn" type="xs:string"/>
+                <xs:element name="kpp" type="xs:string"/>
+                <xs:element name="ogrn" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="OrganizationsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="tns:OrganizationResponse" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

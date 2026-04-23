@@ -16,6 +16,7 @@
         <module>Nsi</module>
         <module>KafkaProducer</module>
         <module>KafkaConsumer</module>
+        <module>SoapWebService</module>
     </modules>
 
 </project>
