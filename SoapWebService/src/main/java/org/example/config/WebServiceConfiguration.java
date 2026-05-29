@@ -10,7 +10,7 @@ public class WebServiceConfiguration {
 
     @Bean(name = "organizations")
     public DefaultWsdl11Definition organizationWsdlDefinition(XsdSchema organization) {
-        DefaultWsdl11Definition wsdl11Definition = new DefaultWsdl11Definition();
+        final DefaultWsdl11Definition wsdl11Definition = new DefaultWsdl11Definition();
         wsdl11Definition.setPortTypeName("OrganizationPort");
         wsdl11Definition.setSchema(organization);
         return wsdl11Definition;

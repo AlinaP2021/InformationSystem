@@ -1,5 +1,6 @@
 name: InformationSystem
 services:
+
   postgres:
     image: postgres
     environment:
@@ -8,27 +9,34 @@ services:
       POSTGRES_PASSWORD: postgres
     ports:
       - 5432:5432
+
   core:
     depends_on:
       - postgres
     build:
-      context: ./Core
+      context: .
+      args:
+        SERVICE_MODULE: Core
     restart: on-failure
     environment:
       - SPRING_PROFILES_ACTIVE=docker
     ports:
       - 8080:8080
+
   auth:
     depends_on:
       - postgres
       - core
     build:
-      context: ./Auth
+      context: .
+      args:
+        SERVICE_MODULE: Auth
     restart: on-failure
     environment:
       - SPRING_PROFILES_ACTIVE=docker
     ports:
       - 8081:8081
+
   mail:
     image: mailserver/docker-mailserver
     hostname: mail.example.org
@@ -44,16 +52,20 @@ services:
     #setup email add hello@example.org password
     #setup relay add-auth example.org your-relay-account@gmail.com
     #password: your app password
+
   notification:
     depends_on:
       - mail
     build:
-      context: ./Notification
+      context: .
+      args:
+        SERVICE_MODULE: Notification
     restart: on-failure
     environment:
       - SPRING_PROFILES_ACTIVE=docker
     ports:
       - 8082:8082
+
   rabbitmq:
     image: rabbitmq:4.2.1-management
     hostname: rabbitmq
@@ -63,18 +75,19 @@ services:
     ports:
       - 5672:5672
       - 15672:15672
-    #создать очередь notification_queue
-    #создать обменник notification_exchange
-    #добавить привязку обменника и очереди с ключом notification_key
+
   nsi:
     build:
-      context: ./Nsi
+      context: .
+      args:
+        SERVICE_MODULE: Nsi
     restart: on-failure
     environment:
       - SPRING_PROFILES_ACTIVE=default
     ports:
       - 8083:8083
       - 8084:8084
+
   kafka:
     image: apache/kafka:latest
     ports:
@@ -93,6 +106,7 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
       KAFKA_NUM_PARTITIONS: 3
+
   kafka-ui:
     image: provectuslabs/kafka-ui
     depends_on:
@@ -104,23 +118,42 @@ services:
       KAFKA_CLUSTERS_0_NAME: local
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
       DYNAMIC_CONFIG_ENABLED: true
+
   kafka-producer:
     depends_on:
       - kafka
     build:
-      context: ./KafkaProducer
+      context: .
+      args:
+        SERVICE_MODULE: KafkaProducer
     restart: on-failure
     environment:
       - SPRING_PROFILES_ACTIVE=docker
     ports:
       - 8085:8085
+
   kafka-consumer:
     depends_on:
       - kafka
     build:
-      context: ./KafkaConsumer
+      context: .
+      args:
+        SERVICE_MODULE: KafkaConsumer
     restart: on-failure
     environment:
       - SPRING_PROFILES_ACTIVE=docker
     ports:
       - 8086:8086
+
+  soap-web-service:
+    depends_on:
+      - postgres
+    build:
+      context: .
+      args:
+        SERVICE_MODULE: SoapWebService
+    restart: on-failure
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    ports:
+      - 8087:8087

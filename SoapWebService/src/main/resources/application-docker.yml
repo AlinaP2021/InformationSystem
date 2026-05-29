@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/test_base
+    username: postgres
+    password: postgres
+  webservices:
+    wsdl-locations: classpath:/schema/
+    path: /ws
+
+server:
+  port: 8087

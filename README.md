@@ -29,7 +29,7 @@
 
 - spring-security-oauth2-resource-server
 - подключение к БД и создание необходимых таблиц с помощью liquibase
-- openapi, конечные точки доступны для просмотра /swagger-ui/index.html
+- openapi, конечные точки доступны по адресу http://localhost:8080/swagger-ui/index.html
 - rabbitmq для публикации данных уведомлений
 - gRPC для взаимодействия с микросервисом НСИ
 
@@ -44,9 +44,7 @@
 
 ## Nsi
 
-Микросервис НСИ (нормативно-справочной информации)
-
-- реализован как gRPC server
+Микросервис НСИ (нормативно-справочной информации), реализован как gRPC server
 
 ## KafkaProducer
 
@@ -55,6 +53,16 @@
 ## KafkaConsumer
 
 Микросервис, читающий сообщения из Kafka
+
+## SoapWebService
+
+SOAP веб-сервис, WSDL доступен по адресу http://localhost:8087/ws/organizations.wsdl
+
+Имеет подключение к БД, сохраняет и читает данные организаций, конечные точки:
+- http://localhost:8087/ws/GetOrganizationsRequest
+- http://localhost:8087/ws/GetOrganizationRequest
+- http://localhost:8087/ws/CreateOrganizationRequest
+- http://localhost:8087/ws/UpdateOrganizationRequest
 
 ---
 
